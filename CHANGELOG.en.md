@@ -7,6 +7,15 @@ Installers and release notes for each version: [Releases](https://github.com/ai-
 
 ---
 
+## What's New in v1.17.1
+
+**Documentation patch: tutorial screenshots now match X2.6. Functionally identical to 1.17.0.**
+
+- Re-took the model-square screenshot in Xinghuo step 2 with the **Spark-X2.6-1.7B** card (1M context, 0 yuan per million tokens, "API" button); the old X2.5 image is removed;
+- Re-took the "model detail page / API call" screenshot so the model name and release date (2026-11-10) match the live page;
+- Fixed a broken image reference left by 1.17.0: the guide briefly pointed at an X2.6 screenshot that had not been committed yet, which 404'd online;
+- `help.json` bumped to `2026-12-21.2`; the upgrade badge and latest-version field now point at 1.17.1. From this release the bundled `help.json` matches production (the 1.17.0 zip still carried the 2026-10-12 copy).
+
 ## What's New in v1.17.0
 
 **All four free-model channels were re-checked. Three of them looked fine but were not.**

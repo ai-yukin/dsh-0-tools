@@ -1,13 +1,13 @@
 {
-  "version": "2026-12-21.1",
+  "version": "2026-12-21.2",
   "updatedAt": "2026-12-21",
   "plugin": {
-    "latestVersion": "1.17.0",
+    "latestVersion": "1.17.1",
     "minDsh": "0.1.5",
     "maxDsh": "0.3.99",
     "releaseUrl": "https://github.com/ai-yukin/dsh-0-tools/releases/latest",
-    "badgeText": "⬆ v1.17.0 讯飞 X2.5 已下线，改用 X2.6；OpenRouter 免费池改走官方 Free 路由",
-    "notes": "本次修复讯飞 X2.5 下线（12-16 起停止推理）、OpenRouter 免费池误用付费路由器、智谱视觉模型换代三个问题，硅基流动免费清单同步扩充；并放开 DSH 0.3 安装闸门（已静态核对 0.3.0-rc.4 的插槽与 RPC）。"
+    "badgeText": "⬆ v1.17.1 讯飞教程已按 X2.6 重拍；X2.5 已下线，请改配 Spark-X2.6-1.7B",
+    "notes": "1.17.1 为图文补丁：讯飞模型广场与详情页截图按 Spark-X2.6-1.7B 重拍，教程步骤与线上一致。功能同 1.17.0（讯飞 X2.6 更换、OpenRouter 免费池改走官方 Free 路由、智谱视觉换代、硅基扩到 5 个模型、放开 DSH 0.3 闸门并补 Node≥24.9 检查）。"
   },
   "official": [
     {
