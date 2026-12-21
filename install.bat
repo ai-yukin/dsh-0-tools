@@ -125,8 +125,12 @@ if errorlevel 1 (
 rem ============================================================
 rem 版本兼容性闸门
 rem v1.11.0 起本插件同时支持 DSH 0.1.5~ 0.1.x 与 0.2.x
-rem （peerDependencies 声明为 "@deepseek-ai/dsh": ">=0.1.5 <0.3"）。
-rem 这里只拦 0.3 及以上——那一代尚未验证，装上去大概率加载不了。
+rem v1.17.0 起增加 0.3.x 支持：已对 0.3.0-rc.4 静态核对
+rem   （__ModuleLoader__ 加载协议、sidebar.footer.action 与
+rem    settings.section 两个插槽、settings.*/credentials.* RPC 全部仍在）。
+rem （peerDependencies 声明为 "@deepseek-ai/dsh": ">=0.1.5 <0.4"）。
+rem 这里只拦 0.4 及以上——那一代尚未验证。
+rem 另：DSH 0.2.2 起要求 Node >= 24.9，低版本 Node 会装得上但起不来。
 rem ============================================================
 set "DSH_VER_OK="
 for /f "delims=" %%v in ('dsh --version 2^>nul') do (
@@ -137,25 +141,79 @@ if not defined DSH_VER_OK (
     echo.
 ) else (
     echo [3/5] 检测到 DSH 版本：%DSH_VER_OK%
-    echo %DSH_VER_OK% | findstr /r /c:"^0\.[3-9]\." /c:"^[1-9]\." >nul
+    echo %DSH_VER_OK% | findstr /r /c:"^0\.[4-9]\." /c:"^[1-9]\." >nul
     if not errorlevel 1 (
         echo.
         echo [错误] 你安装的是 DSH %DSH_VER_OK%，本插件尚未验证支持该版本。
         echo.
-        echo   本插件当前支持范围：DSH 0.1.5 ~ 0.2.x
-        echo   DSH 0.3 起可能存在不兼容改动，本插件暂不承诺支持。
+        echo   本插件当前支持范围：DSH 0.1.5 ~ 0.3.x
+        echo   DSH 0.4 起可能存在不兼容改动，本插件暂不承诺支持。
         echo.
         echo   解决办法（二选一）：
         echo     [推荐] 改用已验证的版本：
-        echo             npm install -g @deepseek-ai/dsh@0.1.7-rc.2
+        echo             npm install -g @deepseek-ai/dsh@0.3.0-rc.4
         echo       国内网络慢可用镜像：
-        echo             npm install -g @deepseek-ai/dsh@0.1.7-rc.2 --registry=https://registry.npmmirror.com
+        echo             npm install -g @deepseek-ai/dsh@0.3.0-rc.4 --registry=https://registry.npmmirror.com
         echo     [或] 等待本插件发布支持新版本的更新。
         echo.
         pause
         exit /b 1
     )
-    echo       ✅ 版本兼容（支持 0.1.5 ~ 0.2.x），继续安装插件...
+    rem ---- Node 版本闸门：DSH 0.2.2 起硬性要求 Node >= 24.9 ----
+    set "NEED_NODE_CHECK="
+    set "DSH_MAJOR=0"
+    set "DSH_MINOR=0"
+    set "DSH_PATCH=0"
+    for /f "tokens=1,2 delims=." %%a in ("%DSH_VER_OK%") do (
+        set "DSH_MAJOR=%%a"
+        set "DSH_MINOR=%%b"
+    )
+    rem 第三个数字：0.2.3-alpha.4 取 3、0.3.0-rc.4 取 0（delims 同时吃 . 和 -）
+    for /f "tokens=3 delims=.-" %%c in ("%DSH_VER_OK%") do set "DSH_PATCH=%%c"
+    rem 门槛是 DSH 0.2.2（Node>=24.9 从 0.2.2-rc.1 起生效），0.2.0/0.2.1 不拦
+    if !DSH_MAJOR! GEQ 1 set "NEED_NODE_CHECK=1"
+    if !DSH_MAJOR! EQU 0 if !DSH_MINOR! GEQ 3 set "NEED_NODE_CHECK=1"
+    if !DSH_MAJOR! EQU 0 if !DSH_MINOR! EQU 2 if !DSH_PATCH! GEQ 2 set "NEED_NODE_CHECK=1"
+    if defined NEED_NODE_CHECK (
+        set "NODE_VER="
+        for /f "delims=" %%v in ('node -v 2^>nul') do if not defined NODE_VER set "NODE_VER=%%v"
+        if defined NODE_VER (
+            set "NODE_VER=!NODE_VER:v=!"
+            set "NODE_MAJOR=0"
+            set "NODE_MINOR=0"
+            for /f "tokens=1,2 delims=." %%a in ("!NODE_VER!") do (
+                set "NODE_MAJOR=%%a"
+                set "NODE_MINOR=%%b"
+            )
+            if !NODE_MAJOR! LSS 24 (
+                echo.
+                echo [错误] 当前 Node.js 版本为 v!NODE_VER!，DSH 0.2.2 起要求 Node ^>= 24.9。
+                echo        低版本 Node 会导致 DSH 装得上但启动失败。
+                echo.
+                echo   解决办法：
+                echo     1. 到 https://nodejs.org/ 装最新 LTS（24.x 及以上）
+                echo     2. 或执行：winget upgrade --id OpenJS.NodeJS.LTS -e
+                echo     3. 装完关闭本窗口重开，再运行本脚本
+                echo.
+                pause
+                exit /b 1
+            )
+            if !NODE_MAJOR! EQU 24 if !NODE_MINOR! LSS 9 (
+                echo.
+                echo [错误] 当前 Node.js 版本为 v!NODE_VER!，DSH 0.2.2 起要求 Node ^>= 24.9。
+                echo        低版本 Node 会导致 DSH 装得上但启动失败。
+                echo.
+                echo   解决办法：
+                echo     1. 到 https://nodejs.org/ 装最新 LTS（24.x 及以上）
+                echo     2. 或执行：winget upgrade --id OpenJS.NodeJS.LTS -e
+                echo     3. 装完关闭本窗口重开，再运行本脚本
+                echo.
+                pause
+                exit /b 1
+            )
+        )
+    )
+    echo       ✅ 版本兼容（支持 0.1.5 ~ 0.3.x），继续安装插件...
     echo.
 )
 

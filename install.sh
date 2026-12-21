@@ -167,27 +167,56 @@ fi
 
 # ---------- 版本兼容性闸门 ----------
 # v1.11.0 起本插件同时支持 DSH 0.1.5 ~ 0.1.x 与 0.2.x
-# （peerDependencies 声明为 "@deepseek-ai/dsh": ">=0.1.5 <0.3"）。
-# 这里只拦 0.3 及以上 —— 那一代尚未验证，装上去大概率加载不了。
+# v1.17.0 起增加 0.3.x 支持：已对 0.3.0-rc.4 静态核对（__ModuleLoader__
+# 加载协议、sidebar.footer.action 与 settings.section 两个插槽、
+# settings.* / credentials.* RPC 全部仍在）。
+# （peerDependencies 声明为 "@deepseek-ai/dsh": ">=0.1.5 <0.4"）。
+# 这里只拦 0.4 及以上 —— 那一代尚未验证。
+# 另：DSH 0.2.2 起要求 Node >= 24.9，低版本 Node 会装得上但起不来。
 DSH_VER="$(dsh --version 2>/dev/null | head -n1 | tr -d '\r')"
 if [ -z "$DSH_VER" ]; then
     echo -e "${YELLOW}     未能读取 DSH 版本（可能 PATH 未刷新），跳过版本校验。${NC}"
     echo ""
-elif echo "$DSH_VER" | grep -qE '^0\.[3-9]\.|^[1-9]\.'; then
+elif echo "$DSH_VER" | grep -qE '^0\.[4-9]\.|^[1-9]\.'; then
     echo -e "${RED}     [错误] 你安装的是 DSH $DSH_VER，本插件尚未验证支持该版本。${NC}"
     echo ""
-    echo "       本插件当前支持范围：DSH 0.1.5 ~ 0.2.x"
-    echo "       DSH 0.3 起可能存在不兼容改动，本插件暂不承诺支持。"
+    echo "       本插件当前支持范围：DSH 0.1.5 ~ 0.3.x"
+    echo "       DSH 0.4 起可能存在不兼容改动，本插件暂不承诺支持。"
     echo ""
     echo "       解决办法（二选一）："
     echo "         [推荐] 改用已验证的版本："
-    echo "             npm install -g @deepseek-ai/dsh@0.1.7-rc.2"
+    echo "             npm install -g @deepseek-ai/dsh@0.3.0-rc.4"
     echo "         [或] 等待本插件发布支持新版本的更新。"
     echo ""
     read -p "按回车键退出..."
     exit 1
 else
-    echo -e "${GREEN}     ✅ DSH 版本兼容（支持 0.1.5 ~ 0.2.x），继续安装插件...${NC}"
+    DSH_MINOR="$(echo "$DSH_VER" | sed -E 's/^([0-9]+)\.([0-9]+).*/\2/')"
+    DSH_MAJOR="$(echo "$DSH_VER" | sed -E 's/^([0-9]+)\..*/\1/')"
+    DSH_PATCH="$(echo "$DSH_VER" | sed -E 's/^([0-9]+)\.([0-9]+)\.([0-9]+).*/\3/' | tr -cd '0-9')"
+    [ -z "$DSH_PATCH" ] && DSH_PATCH=0
+    # 门槛是 DSH 0.2.2（Node>=24.9 从 0.2.2-rc.1 起生效），0.2.0/0.2.1 不拦
+    if [ "$DSH_MAJOR" -ge 1 ] || { [ "$DSH_MAJOR" -eq 0 ] && [ "$DSH_MINOR" -ge 3 ]; } || { [ "$DSH_MAJOR" -eq 0 ] && [ "$DSH_MINOR" -eq 2 ] && [ "$DSH_PATCH" -ge 2 ]; }; then
+        NODE_VER="$(node -v 2>/dev/null | tr -d 'v\r')"
+        if [ -n "$NODE_VER" ]; then
+            NODE_MAJOR="${NODE_VER%%.*}"
+            NODE_REST="${NODE_VER#*.}"
+            NODE_MINOR="${NODE_REST%%.*}"
+            if [ "$NODE_MAJOR" -lt 24 ] || { [ "$NODE_MAJOR" -eq 24 ] && [ "$NODE_MINOR" -lt 9 ]; }; then
+                echo -e "${RED}     [错误] 当前 Node.js 版本为 v$NODE_VER，DSH 0.2.2 起要求 Node >= 24.9。${NC}"
+                echo "            低版本 Node 会导致 DSH 装得上但启动失败。"
+                echo ""
+                echo "       解决办法："
+                echo "         1. 到 https://nodejs.org/ 安装最新 LTS（24.x 及以上）"
+                echo "         2. macOS 可用：brew upgrade node"
+                echo "         3. 装完重开终端，再运行本脚本"
+                echo ""
+                read -p "按回车键退出..."
+                exit 1
+            fi
+        fi
+    fi
+    echo -e "${GREEN}     ✅ DSH 版本兼容（支持 0.1.5 ~ 0.3.x），继续安装插件...${NC}"
     echo ""
 fi
 

@@ -55,7 +55,7 @@
 
   <div class="note">
     <strong>先说清两个名字，免得你搜不到：</strong><br>
-    · <strong>星火 Spark</strong> = 讯飞的<strong>模型系列名</strong>（我们要勾选的是 Spark-X2.5-1.7B）<br>
+    · <strong>星火 Spark</strong> = 讯飞的<strong>模型系列名</strong>（我们要勾选的是 Spark-X2.6-1.7B）<br>
     · <strong>星辰 MaaS 平台</strong>（<code>maas.xfyun.cn</code>）= 讯飞<strong>现在的 API 平台名</strong>，Key 在这里管理<br>
     两个都是官方的，不是新旧之分 —— <strong>模型叫星火，托管在星辰上</strong>。
   </div>
@@ -113,17 +113,17 @@
   </div>
 
   <div class="step">
-    <div class="step-title"><span class="step-num">3</span>在「授权管理」里勾选 Spark-X2.5-1.7B，点「确认授权」</div>
+    <div class="step-title"><span class="step-num">3</span>在「授权管理」里勾选 Spark-X2.6-1.7B，点「确认授权」</div>
     <div class="step-desc">
       点「授权管理」后会弹出一个<strong>模型勾选窗口</strong>，标题是你那个 Key 的名字，
       里面是一列模型复选框（共 40 个）。
       <br><br>
-      <strong>只需要勾一个：</strong><code>✓ Spark-X2.5-1.7B</code>
+      <strong>只需要勾一个：</strong><code>✓ Spark-X2.6-1.7B</code>
       <br>
-      <strong>特别小心，别勾错这两个：</strong>
+      <strong>特别小心，别勾错这几个：</strong>
       <ul>
-        <li><strong>Spark-X2.5</strong>（293B）—— <strong>要收费</strong>，输入 0.96 元 / 输出 3.6 元每百万 tokens</li>
-        <li><strong>Spark-X2.5-4B</strong> —— 不是我们要的那个</li>
+        <li><strong>Spark-X2.6-4B</strong> —— 只是<strong>限时免费</strong>，不是永久免费</li>
+        <li><strong>Spark-X2.5 / Spark-X2.5-4B / Spark-X2.5-1.7B</strong> —— 已于 2026-12-16 下线，勾了也调不动</li>
       </ul>
       认准名字里的 <strong>「-1.7B」</strong>。勾好后点<strong>「确认授权」</strong>。
       <br><br>
@@ -131,7 +131,7 @@
       因为你的 Key 早就开通过服务了，它只是<strong>没有这个新模型的调用权限</strong>。
       「开通服务」是给<strong>刚创建的新 Key</strong>用的第一步，老 Key 不需要重走那一步。
     </div>
-    <img src="images/xinghuo-upgrade/03-授权管理勾选.png" alt="「授权管理」弹窗：只勾 Spark-X2.5-1.7B（不是收费的 293B），点确认授权" class="step-img">
+    <img src="images/xinghuo-upgrade/03-授权管理勾选.png" alt="「授权管理」弹窗：只勾 Spark-X2.6-1.7B（不是限时免费的 X2.6-4B），点确认授权" class="step-img">
   </div>
 
   <div class="step">
@@ -148,7 +148,7 @@
       <table class="verify-table">
         <tr><th>项目</th><th>应显示为</th></tr>
         <tr><td>接口地址</td><td><code>https://maas-api.cn-huabei-1.xf-yun.com/v2</code></td></tr>
-        <tr><td>Model ID</td><td><code>spark-x2.5-1.7b</code></td></tr>
+        <tr><td>Model ID</td><td><code>spark-x2.6-1.7b</code></td></tr>
         <tr><td>API Key</td><td>以 <code>ak-</code> 开头的长字符串</td></tr>
       </table>
       接口地址和 Model ID 零号工具<strong>已内置，你不需要手动填</strong>，
@@ -173,10 +173,10 @@
     <strong>常见问题：</strong>
     <ol>
       <li><strong>左侧边栏找不到「API Key 管理」</strong> —— 在<strong>「模型服务」</strong>下面，不是「模型广场」里面。平台改版后入口换了位置。</li>
-      <li><strong>授权时勾了 Spark-X2.5（没勾 -1.7B）</strong> —— 那个要<strong>收费</strong>。取消勾选，改勾 <code>Spark-X2.5-1.7B</code>。</li>
+      <li><strong>授权时勾了 X2.6-4B，或勾了已下线的 X2.5</strong> —— 前者只是限时免费，后者 12-16 已下线。取消勾选，改勾 <code>Spark-X2.6-1.7B</code>。</li>
       <li><strong>报 401 / 「apikey not found」</strong> —— 多半是把 Model ID 或接口地址当 Key 填了，或复制时带了引号/空格。只填 <code>ak-</code> 开头那一段。</li>
-      <li><strong>报「model not found」</strong> —— 授权的不是 Spark-X2.5-1.7B，回第 3 步重新勾一次。</li>
-      <li><strong>提示额度不足</strong> —— 「限时免费」有到期时间，到期后需重新确认授权或改用其他免费模型。</li>
+      <li><strong>报「model not found」</strong> —— 授权的不是 Spark-X2.6-1.7B，回第 3 步重新勾一次。</li>
+      <li><strong>提示额度不足 / model not found</strong> —— 免费模型也可能被厂商下线（X2.5 就是这样）。到模型广场确认当前免费档，或先切到智谱、硅基流动。</li>
       <li><strong>提示「该API Key 暂未开通模型服务」</strong> —— 说明你这个 Key <strong>是刚建的、还没开通过服务</strong>。那就改看<a href="xinghuo.html">新用户申请教程</a>，走「开通服务」那一步。</li>
     </ol>
   </div>

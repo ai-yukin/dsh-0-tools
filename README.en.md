@@ -26,12 +26,12 @@ dsh-0-tools is designed for users with zero programming experience who are using
 
 ## Current Version & Compatibility
 
-- Current version: **v1.16.3**
-- Compatible DSH version: **`0.1.5` through `0.2.x`** (verified with `0.1.7-rc.2` and `0.2.0-rc.2`)
-  - DSH `0.1.x` and `0.2.x` work with **the same plugin release** — no version switching needed.
-  - ⚠️ DSH `0.3` and above are not supported yet: that generation may carry incompatible changes and
-    we make no promise before testing it. On `0.3+` the installer detects the version, stops, and
-    points you at a verified release.
+- Current version: **v1.17.0**
+- Compatible DSH version: **`0.1.5` through `0.3.x`** (verified with `0.1.7-rc.2` and `0.2.0-rc.2`; `0.3.0-rc.4` passed an interface-level static audit)
+  - DSH `0.1.x`, `0.2.x` and `0.3.x` work with **the same plugin release** — no version switching needed.
+  - On `0.3`: its breaking changes are confined to `agent-loop`, declarative `agents` config and session projection, none of which this plugin uses. `0.3.0-rc.4` still ships the `__ModuleLoader__` loading protocol, the `sidebar.footer.action` and `settings.section` slots, and all `settings.*` / `credentials.*` RPCs. **A full runtime regression on 0.3 has not been run yet** — please open an issue if you hit one.
+  - ⚠️ DSH `0.4` and above are not verified; the installer detects the version, stops, and points you at a verified release.
+  - ⚠️ DSH `0.2.2` and above require **Node.js ≥ 24.9**; the installer checks and blocks older Node.
 - **System Requirements**: One-click installation scripts support **Windows 10 / Windows 11** (`install.bat`) and **macOS / Linux** (`install.sh`); the plugin core code itself is cross-platform. Users who have manually installed DSH can install the plugin manually via `dsh plugin --profile web add /path/to/dsh-0-tools`.
 
 
@@ -41,10 +41,10 @@ dsh-0-tools currently integrates 4 permanently free large models. We recommend c
 
 | Model | Provider | Features |
 |-------|----------|----------|
-| GLM-4.7-Flash + GLM-4V-Flash | Zhipu AI | Text + image understanding, permanently free |
-| Qwen3-8B (15+ models under 9B) | SiliconFlow | Permanently free, direct access in China, 128K context, supports tool calling |
-| Spark-X2.5-1.7B | iFlytek Spark | Permanently free, 1M context, direct access in China |
-| OpenRouter Free Pool | OpenRouter | Automatically routes dozens of free models, automatically bypasses when one is delisted |
+| GLM-4.7-Flash + GLM-4.6V-Flash | Zhipu AI | Text + image understanding, permanently free |
+| Qwen3-8B, Qwen2.5-7B, GLM-4-9B, DeepSeek-R1 distills | SiliconFlow | Permanently free, direct access in China, 128K context, supports tool calling |
+| Spark-X2.6-1.7B | iFlytek Spark | Permanently free, 1M context, direct access in China (X2.5 was retired on 2026-12-16) |
+| OpenRouter Free Pool (`openrouter/free`) | OpenRouter | Official free router that only picks free models; bypasses a model automatically when it is delisted |
 
 > Each model provides a dedicated illustrated tutorial page. Click "Guide Tutorial" in "① Zero Cost · Free Model Manager Center" to view step-by-step registration instructions.
 
@@ -172,6 +172,7 @@ This plugin has been developed and verified against the following DSH versions:
 | DSH Version | Status |
 |-------------|--------|
 | `0.2.0-rc.2` | Verified and adapted (`--dump-config` lists the plugin; the official compatibility checker passes) |
+| `0.3.0-rc.4` | Interface-level static audit passed (module loading protocol / both slots / settings and credentials RPCs present); runtime regression pending |
 | `0.2.1-alpha.1` | Covered by the version declaration; not run on real hardware yet |
 | `0.1.7-rc.2` | Verified and adapted (page loading / pricing bar / model selector / settings tab / official configuration channel / web authentication) |
 | `0.1.1-rc.2` | Verified and adapted (page loading / pricing bar / model selector / settings tab / official configuration channel) |

@@ -7,6 +7,69 @@ Installers and release notes for each version: [Releases](https://github.com/ai-
 
 ---
 
+## What's New in v1.17.0
+
+**All four free-model channels were re-checked. Three of them looked fine but were not.**
+
+### 1. iFlytek: X2.5 retired, moved to X2.6-1.7B
+
+iFlytek announced that **Spark-X2.5-1.7B / X2.5-4B / X2-Flash were retired on 2026-12-16 10:00 (UTC+8)**,
+and the 293B Spark-X2.5 was retired on 2026-11-24. The free tier is now **Spark-X2.6-1.7B**
+(0 CNY per million tokens, 1M context).
+
+This is the second iFlytek migration in three months (v1.16.0 moved Spark Lite to X2.5), so the
+retired-model list now records all five historical ids; users still on an old model get the red
+notice, and it clears itself once they move to X2.6.
+
+> `Spark-X2.6-4B` is only *temporarily* free — never market it as permanently free. This plugin only wires 1.7B.
+
+### 2. OpenRouter: the old "free pool" was actually paid
+
+`openrouter/auto` is a **paid router**: it bills at the routed model's list price. The real free
+entry point is `openrouter/free` (Free Models Router, picks randomly among free models only, pricing all zero).
+
+- Model id: `openrouter/auto` → **`openrouter/free`**
+- Free tier: **50 requests/day**, raised to 1000/day after a cumulative $10 top-up
+- Still 200K context, text + image input
+
+### 3. Zhipu: vision model generation bump
+
+`glm-4v-flash` is no longer in the official free list; replaced by **`glm-4.6v-flash`**.
+Text side stays `glm-4.7-flash` (200K, input/output/cache all free).
+
+### 4. SiliconFlow: free list expanded
+
+Was a single `Qwen/Qwen3-8B`; now five permanently free chat models:
+`Qwen3-8B`, `Qwen2.5-7B-Instruct`, `Qwen3.5-4B`, `GLM-4-9B-0414`, `DeepSeek-R1-0528-Qwen3-8B`.
+
+### 5. DSH 0.3: interface-level audit passed, install gate opened
+
+Static audit of the `@deepseek-ai/dsh@0.3.0-rc.4` packages: all four integration points still exist.
+
+| Dependency | Status in 0.3.0-rc.4 |
+|---|---|
+| `window.__ModuleLoader__` loading protocol | Present (`dsh-client-modules`) |
+| Sidebar slot `sidebar.footer.action` | Present (`dsh-client-ui-cordis`) |
+| Settings slot `settings.section` | Present (`dsh-client-ui-settings-models`) |
+| `settings.describe/mutate/update`, `credentials.describe/set` | Present (`dsh-api-settings-controller`) |
+
+None of the 0.3 breaking changes (removed `agent-loop` factory, declarative `agents`, session
+projection split) are used by this plugin.
+
+So:
+
+- `peerDependencies` → `@deepseek-ai/dsh": ">=0.1.5 <0.4"`
+- Installers now block `0.4+` instead of `0.3+`
+- Two conflicting peers relaxed: `react` → `>=18.2.0 <20` (0.3 ships React 19), `cordis` → `>=4.0.4 <5`
+- **No full runtime regression on 0.3 yet**; the README states exactly that.
+
+### 6. Installers: Node ≥ 24.9 check
+
+DSH 0.2.2+ requires **Node.js ≥ 24.9**; older Node installs fine but fails to boot.
+`install.bat` / `install.sh` now read `node -v` and block with upgrade guidance when the DSH version needs it.
+
+---
+
 ## What's New in v1.16.3
 
 **After you switch to the new iFlytek key, the red "model retired" notice now clears itself.**

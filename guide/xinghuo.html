@@ -50,12 +50,12 @@
   <div class="header">
     <span class="badge">零号工具 · 新用户申请</span>
     <h1>讯飞星火 API Key 申请</h1>
-    <p>Spark-X2.5-1.7B 限时免费，1M 超长上下文，国内直连</p>
+    <p>Spark-X2.6-1.7B 永久免费，1M 超长上下文，国内直连</p>
   </div>
 
   <div class="note">
     <strong>先说清两个名字，免得你搜不到：</strong><br>
-    · <strong>星火 Spark</strong> = 讯飞的<strong>模型系列名</strong>（我们要用的是 Spark-X2.5-1.7B）<br>
+    · <strong>星火 Spark</strong> = 讯飞的<strong>模型系列名</strong>（我们要用的是 Spark-X2.6-1.7B）<br>
     · <strong>星辰 MaaS 平台</strong>（<code>maas.xfyun.cn</code>）= 讯飞<strong>现在的 API 平台名</strong>，API Key 在这里拿<br>
     两个都是官方的，不是新旧之分 —— <strong>模型叫星火，托管在星辰上</strong>。
     零号工具里显示「讯飞星火」，指的就是这个模型。
@@ -70,7 +70,7 @@
   <div class="warn">
     <strong>为什么是「新模型」而不是老的 Spark Lite？</strong><br>
     老的免费模型 <strong>Spark Lite 已被讯飞官方下架</strong> —— 即使完成实名认证也领不到「无限量」礼包，
-    用它必然失败。现在改用当前免费的 <strong>Spark-X2.5-1.7B</strong>（1M 上下文，0 元/百万 tokens）。
+    用它必然失败。现在改用当前免费的 <strong>Spark-X2.6-1.7B</strong>（1M 上下文，0 元/百万 tokens）。
     <br>如果你以前配置过讯飞，请走<a href="xinghuo-upgrade.html">老用户更新指南</a>。
   </div>
 
@@ -95,27 +95,27 @@
       登录成功后进入顶部导航的<strong>「控制台」</strong>。
       <br><br>
       ⚠️ <strong>不需要实名认证。</strong>旧的 Spark Lite 需要实名才能领礼包，那个模型已经下架了；
-      现在的星辰 MaaS 平台用手机号注册即可直接使用免费模型。
+      现在的星辰 MaaS 平台用手机号注册即可直接使用免费模型（X2.5 已于 2026-12-16 下线，直接选 X2.6）。
     </div>
     <img src="images/xinghuo/01-讯飞开放平台登录页.png" alt="讯飞开放平台登录页，微信扫码登录入口" class="step-img">
   </div>
 
   <div class="step">
-    <div class="step-title"><span class="step-num">2</span>进入星辰 MaaS 平台，找到 Spark-X2.5-1.7B</div>
+    <div class="step-title"><span class="step-num">2</span>进入星辰 MaaS 平台，找到 Spark-X2.6-1.7B</div>
     <div class="step-desc">
       从讯飞开放平台导航进入<strong>「星辰 MaaS 平台」</strong>（<code>maas.xfyun.cn</code>），
       或直接访问 <a href="https://maas.xfyun.cn/modelSquare" target="_blank">https://maas.xfyun.cn/modelSquare</a>
       的<strong>「模型广场」</strong>页面。
       <br><br>
-      页面里「星火模型」分类下能看到 <strong>Spark-X2.5-1.7B</strong>，卡片上标注了
+      页面里「星火模型」分类下能看到 <strong>Spark-X2.6-1.7B</strong>，卡片上标注了
       <strong>1M</strong> 上下文 和 <strong>0 元/百万 tokens</strong>。点击它进入详情页，
       然后点详情页上的<strong>「API 调用」</strong>按钮。
       <br><br>
       也可以直接打开该模型详情页：
-      <a href="https://maas.xfyun.cn/modelSquare/base/2624338063517705?sort=0&inputValue=&userSelectCategoryList=&userSelectCategory=%255B%255D" target="_blank">Spark-X2.5-1.7B 详情页</a>
+      <a href="https://maas.xfyun.cn/modelSquare/base/2624338063517705?sort=0&inputValue=&userSelectCategoryList=&userSelectCategory=%255B%255D" target="_blank">Spark-X2.6-1.7B 详情页</a>
     </div>
-    <img src="images/xinghuo/02-模型广场SparkX2.5-1.7B.png" alt="模型广场：Spark-X2.5-1.7B 标1M 与 0 元，旁边的 Spark-X2.5（293B）要收费" class="step-img">
-    <img src="images/xinghuo/03-模型详情页API调用.png" alt="Spark-X2.5-1.7B 模型详情页，推理上下文 1M、定价 0 元，右上角「API 调用」按钮" class="step-img">
+    <img src="images/xinghuo/02-模型广场SparkX2.6-1.7B.png" alt="模型广场：Spark-X2.6-1.7B 标1M 与 0 元" class="step-img">
+    <img src="images/xinghuo/03-模型详情页API调用.png" alt="Spark-X2.6-1.7B 模型详情页，推理上下文 1M、定价 0 元，右上角「API 调用」按钮" class="step-img">
   </div>
 
   <div class="step">
@@ -158,7 +158,7 @@
       页面下方显示：
       <ol>
         <li><strong>API Key：</strong>以 <code>ak-</code> 开头的长字符串（形如 <code>ak-f30b1********fc84b82e86a</code>）—— <strong>这就是要填进零号工具的东西</strong></li>
-        <li><strong>Model ID：</strong>形如 <code>spark-x2.5-1.7b</code></li>
+        <li><strong>Model ID：</strong>形如 <code>spark-x2.6-1.7b</code></li>
         <li><strong>接口地址：</strong>形如 <code>https://maas-api.cn-huabei-1.xf-yun.com/v2</code></li>
       </ol>
       点击 API Key 旁边的<strong>「复制」</strong>按钮。
@@ -184,7 +184,7 @@
       <table class="verify-table">
         <tr><th>项目</th><th>你页面上应显示</th></tr>
         <tr><td>接口地址</td><td><code>https://maas-api.cn-huabei-1.xf-yun.com/v2</code></td></tr>
-        <tr><td>Model ID</td><td><code>spark-x2.5-1.7b</code></td></tr>
+        <tr><td>Model ID</td><td><code>spark-x2.6-1.7b</code></td></tr>
         <tr><td>API Key</td><td>以 <code>ak-</code> 开头的长字符串</td></tr>
       </table>
       <br>
@@ -197,7 +197,7 @@
     <ol>
       <li><strong>提示「该 API Key 暂未开通模型服务」</strong> —— 正常提示，点「开通服务」即可（第 4 步）。</li>
       <li><strong>报 401 / 「apikey not found」</strong> —— 多半是把 Model ID 或接口地址当 Key 填了，或复制时带了引号/空格。只填 <code>ak-</code> 开头那一段。</li>
-      <li><strong>报「model not found」</strong> —— 开通的不是 Spark-X2.5-1.7B，回第 2 步确认选的是 1.7B。</li>
+      <li><strong>报「model not found」</strong> —— 开通的不是 Spark-X2.6-1.7B，回第 2 步确认选的是 1.7B。</li>
       <li><strong>提示额度不足</strong> —— 「限时免费」有到期时间，到期后需重新开通或改用其他免费模型。</li>
       <li><strong>找不到「开通服务」按钮</strong> —— 需要先勾选下方的协议复选框，勾上按钮才可点。</li>
       <li><strong>看到的是 Spark-X2.5（293B）而不是 1.7B</strong> —— 那个要收费（输入 0.96 元/百万 tokens）。本教程要用的是同名的<strong>1.7B 版本</strong>，卡片上标着「1M」和「0 元」。</li>
@@ -205,7 +205,7 @@
   </div>
 
   <div class="tip">
-    Spark-X2.5-1.7B 限时免费、1M 原生上下文（长文档分析很省心），国内直连无需梯子。
+    Spark-X2.6-1.7B 永久免费、1M 原生上下文（长文档分析很省心），国内直连无需梯子。
     它是 1.7B 的小模型，参数规模远小于智谱 GLM-4.7-Flash，
     因此零号工具把它排在智谱和硅基流动之后 —— <strong>需要更强的中文能力时优先用智谱</strong>。
   </div>

@@ -7,6 +7,72 @@
 
 ---
 
+## v1.17.0
+
+**四个免费模型渠道逐个核对，修掉三个已经"看着能用、其实不能用"的地方。**
+
+### 1. 讯飞：X2.5 已下线，换 X2.6-1.7B
+
+讯飞星辰 MaaS 公告：**2026-12-16 10:00 起下线 Spark-X2.5-1.7B / X2.5-4B / X2-Flash**，
+同批 11 月 24 日已下线 293B 的 Spark-X2.5。免费档现在换成 **Spark-X2.6-1.7B**（0 元/百万 tokens、1M 上下文）。
+
+这是三个月内第二次换讯飞模型（v1.16.0 刚把 Spark Lite 换成 X2.5），所以这次把
+`retiredModelIds` 一次性记全五个历史 id，配了老模型的用户会看到红框提示，
+换到 X2.6 后提示自动撤掉。
+
+> `Spark-X2.6-4B` 目前是**限时免费**，不要当永久免费宣传；本插件只接 1.7B。
+
+### 2. OpenRouter：原来那个"免费池"其实是付费的
+
+`openrouter/auto` 是**付费路由器** —— 按它最终路由到的模型原价计费，并不免费。
+真正的免费入口是 `openrouter/free`（Free Models Router，只从免费模型里随机挑，pricing 全 0）。
+
+- 模型 id：`openrouter/auto` → **`openrouter/free`**；
+- 免费档额度：**每天 50 次请求**，累计充值满 10 美元后升到 1000 次/天；
+- 仍保持 200K 上下文、text+image 输入。
+
+> 另：OpenRouter 当前 18 个 pricing 全 0 的模型里有 3 个是音乐生成模型（`lyria-*`），
+> 不适合当对话模型，故不纳入。
+
+### 3. 智谱：视觉模型换代
+
+`glm-4v-flash` 已从官方免费清单里换代，改为 **`glm-4.6v-flash`**；
+文本侧仍是 `glm-4.7-flash`（200K，输入/输出/缓存全免）。
+
+### 4. 硅基流动：免费清单扩充
+
+原来只接 `Qwen/Qwen3-8B` 一个，现补到 5 个（均为官方标注永久免费的对话模型）：
+`Qwen3-8B`、`Qwen2.5-7B-Instruct`、`Qwen3.5-4B`、`GLM-4-9B-0414`、`DeepSeek-R1-0528-Qwen3-8B`。
+
+> `Xing4.1-Preview` 只是限时免费（12-15 已到期），未纳入；12-14 起三个语音识别模型转收费，与本插件文本场景无关。
+
+### 5. DSH 0.3：接口级核对通过，放开安装闸门
+
+对 `@deepseek-ai/dsh@0.3.0-rc.4` 的发布包做了静态核对，插件依赖的四类接口**全部仍在**：
+
+| 依赖点 | 0.3.0-rc.4 实测 |
+|---|---|
+| `window.__ModuleLoader__` 加载协议 | 仍在（`dsh-client-modules`） |
+| 侧边栏插槽 `sidebar.footer.action` | 仍在（`dsh-client-ui-cordis`） |
+| 设置页插槽 `settings.section` | 仍在（`dsh-client-ui-settings-models`） |
+| `settings.describe/mutate/update`、`credentials.describe/set` | 仍在（`dsh-api-settings-controller`） |
+
+0.3 的破坏性变更（移除 `agent-loop` 工厂、声明式 `agents`、会话投影拆分）本插件一项都没用到。
+
+因此：
+
+- `peerDependencies` → `@deepseek-ai/dsh": ">=0.1.5 <0.4"`；
+- 安装脚本从"拦 0.3+"改为"拦 0.4+"；
+- 顺手放宽两个会打架的 peer：`react` → `>=18.2.0 <20`（0.3 用 React 19）、`cordis` → `>=4.0.4 <5`（0.3 用 4.2.x）。
+- **尚未在 0.3 实机跑完整回归**，README 里如实标注为"接口级静态核对通过，待实机回归"。
+
+### 6. 安装脚本：补 Node ≥ 24.9 检查
+
+DSH 0.2.2 起硬性要求 **Node.js ≥ 24.9**，低版本会"装得上但起不来"。
+`install.bat` / `install.sh` 现在会读 `node -v` 并按 DSH 版本判断：命中低版本直接拦下并给出升级指引。
+
+---
+
 ## v1.16.3
 
 **换完讯飞新 Key 后，设置页那个「已下线提醒」红框会自动撤掉。**
