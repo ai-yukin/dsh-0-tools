@@ -1,13 +1,13 @@
 {
-  "version": "2026-10-12.1",
-  "updatedAt": "2026-10-12",
+  "version": "2026-12-21.1",
+  "updatedAt": "2026-12-21",
   "plugin": {
-    "latestVersion": "1.16.3",
+    "latestVersion": "1.17.0",
     "minDsh": "0.1.5",
-    "maxDsh": "0.2.99",
+    "maxDsh": "0.3.99",
     "releaseUrl": "https://github.com/ai-yukin/dsh-0-tools/releases/latest",
-    "badgeText": "⬆ v1.16.3 已换新 Key 的用户：讯飞提醒红框会自动撤掉，设置页也已重新排版",
-    "notes": "本次把「小白帮助中心」与「关于」合并为一张卡片并重排版式；换完讯飞新 Key 后，模型下线提醒会依据你实际配置的模型自动撤掉，不再一直挂着。"
+    "badgeText": "⬆ v1.17.0 讯飞 X2.5 已下线，改用 X2.6；OpenRouter 免费池改走官方 Free 路由",
+    "notes": "本次修复讯飞 X2.5 下线（12-16 起停止推理）、OpenRouter 免费池误用付费路由器、智谱视觉模型换代三个问题，硅基流动免费清单同步扩充；并放开 DSH 0.3 安装闸门（已静态核对 0.3.0-rc.4 的插槽与 RPC）。"
   },
   "official": [
     {
@@ -37,7 +37,7 @@
     {
       "type": "zai",
       "title": "智谱",
-      "desc": "GLM-4.7-Flash+GLM-4V-Flash",
+      "desc": "GLM-4.7-Flash+GLM-4.6V-Flash",
       "keysLabel": "智谱开放平台获取 API Key ↗",
       "keysUrl": "https://open.bigmodel.cn",
       "keyPlaceholder": "粘贴你的智谱 API Key",
@@ -46,7 +46,7 @@
     {
       "type": "openrouter-free",
       "title": "OpenRouter",
-      "desc": "OpenRouter 免费池",
+      "desc": "OpenRouter 官方免费路由（随机挑免费模型）",
       "keysLabel": "OpenRouter 获取 API Key ↗",
       "keysUrl": "https://openrouter.ai/keys",
       "keyPlaceholder": "粘贴你的 OpenRouter API Key（sk-or-v1- 开头）",
@@ -60,8 +60,8 @@
       },
       "models": [
         {
-          "id": "openrouter/auto",
-          "name": "OpenRouter 免费池（自动挑选）",
+          "id": "openrouter/free",
+          "name": "OpenRouter 免费池（官方 Free 路由）",
           "input": [
             "text",
             "image"
@@ -75,7 +75,7 @@
     {
       "type": "siliconflow",
       "title": "硅基流动",
-      "desc": "Qwen3-8B（15+款9B以下小模型永久免费）",
+      "desc": "Qwen3-8B、GLM-4-9B、DeepSeek 蒸馏版等永久免费",
       "keysLabel": "硅基流动控制台获取 API Key",
       "keysUrl": "https://cloud.siliconflow.cn/me/account/ak",
       "keyPlaceholder": "粘贴你的硅基流动 API Key（sk- 开头）",
@@ -93,6 +93,34 @@
           ],
           "contextWindow": 128000,
           "maxTokens": 8192
+        },
+        {
+          "id": "Qwen/Qwen2.5-7B-Instruct",
+          "name": "Qwen2.5-7B-Instruct（永久免费）",
+          "input": [
+            "text"
+          ]
+        },
+        {
+          "id": "Qwen/Qwen3.5-4B",
+          "name": "Qwen3.5-4B（永久免费）",
+          "input": [
+            "text"
+          ]
+        },
+        {
+          "id": "THUDM/GLM-4-9B-0414",
+          "name": "GLM-4-9B-0414（永久免费）",
+          "input": [
+            "text"
+          ]
+        },
+        {
+          "id": "deepseek-ai/DeepSeek-R1-0528-Qwen3-8B",
+          "name": "DeepSeek-R1-0528 蒸馏版 8B（永久免费）",
+          "input": [
+            "text"
+          ]
         }
       ],
       "shortName": "硅基流动"
@@ -100,7 +128,7 @@
     {
       "type": "xinghuo",
       "title": "讯飞",
-      "desc": "讯飞星火 Spark-X2.5-1.7B",
+      "desc": "讯飞星火 Spark-X2.6-1.7B",
       "keysLabel": "星辰 MaaS 平台获取 API Key ↗",
       "keysUrl": "https://maas.xfyun.cn/modelSquare",
       "keyPlaceholder": "粘贴你的讯飞星火 API Key（ak- 开头）",
@@ -111,8 +139,8 @@
       "capabilityScore": 60,
       "models": [
         {
-          "id": "spark-x2.5-1.7b",
-          "name": "讯飞星火 X2.5-1.7B（永久免费）",
+          "id": "spark-x2.6-1.7b",
+          "name": "讯飞星火 X2.6-1.7B（永久免费）",
           "input": [
             "text"
           ],
@@ -132,17 +160,20 @@
     {
       "type": "qianfan",
       "title": "百度千帆",
-      "reason": "百度千帆已下线ERNIE-Speed-8K免费模型，目前无永久免费模型；已由硅基流动（15+款9B以下小模型永久免费）替代。若此前已接入百度千帆，建议一键清理其配置与密钥。"
+      "reason": "百度千帆已下线ERNIE-Speed-8K免费模型，目前无永久免费模型；已由硅基流动（多款小模型永久免费）替代。若此前已接入百度千帆，建议一键清理其配置与密钥。"
     },
     {
       "type": "xinghuo",
-      "title": "讯飞星火",
-      "reason": "你配置的 Spark Lite 已被讯飞官方下架，现在要用 Spark-X2.5-1.7B。你的旧 Key 调不动了 —— 去官网「模型服务 → API Key 管理 → 授权管理」勾一下新模型（约 2 分钟，不用重新注册，也不用点「开通服务」）。注意别勾成收费的 Spark-X2.5（293B）。",
+      "title": "讯飞星火（X2.5 已下线）",
+      "reason": "讯飞公告 2026-12-16 10:00 起下线 Spark-X2.5-1.7B，老模型调不动了，现在要用 Spark-X2.6-1.7B。去官网「模型服务 → API Key 管理 → 授权管理」勾一下 X2.6（约 2 分钟，不用重新注册，也不用点「开通服务」）。注意别勾成限时免费的 X2.6-4B。",
       "guideUrl": "https://ai-yukin.github.io/dsh-0-tools/guide/xinghuo-upgrade.html",
       "actionLabel": "去看更新教程 →",
       "retiredModelIds": [
         "lite",
-        "spark-lite"
+        "spark-lite",
+        "spark-x2.5-1.7b",
+        "spark-x2.5-4b",
+        "spark-x2.5"
       ],
       "doneText": "讯飞星火模型已经完成更新"
     }
