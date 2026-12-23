@@ -89,6 +89,8 @@ automatically by GitHub Actions on every `v*` tag).
 > ```bash
 > git clone https://gitee.com/ai-yukin/dsh-0-tools.git
 > ```
+>
+> No Git? Download `dsh-0-tools-vX.Y.Z.zip` straight from the [Gitee releases page](https://gitee.com/ai-yukin/dsh-0-tools/releases) — direct from China, no sign-in.
 
 **To check whether you have the latest version**: open `package.json` in that directory and
 look at the `"version"` field. The current latest version is stated at the top of this document
@@ -161,23 +163,25 @@ This repository provides a Gitee mirror for users in mainland China, now availab
 
 - **GitHub main repository**: `https://github.com/ai-yukin/dsh-0-tools`
 - **Gitee mirror**: `https://gitee.com/ai-yukin/dsh-0-tools`
+- **Gitee releases (zip, no Git needed)**: `https://gitee.com/ai-yukin/dsh-0-tools/releases`
 
 Notes:
 
 - This repository uses **GitHub as the main source repository**, with Gitee as the domestic mirror. The mirror is synced automatically by GitHub Actions (triggered by any push to `main`), keeping content consistent with the main repository;
 - Gitee now uses `main` as its **only** branch — the legacy `master` branch has been deleted — so the README shown on its landing page is always the latest;
-- Domestic users are recommended to download from Gitee for more stable access speed;
+- Domestic users are recommended to download from Gitee for more stable access speed; if you would rather not install Git, grab `dsh-0-tools-vX.Y.Z.zip` from the [Gitee releases page](https://gitee.com/ai-yukin/dsh-0-tools/releases);
 - If you need to report issues or suggestions, please submit them in the Issues of the GitHub main repository.
 
-> **Three ways to get the source code** (all deliver the same latest version):
+> **Four ways to get the source code** (all deliver the same latest version):
 >
 > | Method | Command / Location | Best for |
 > |---|---|---|
 > | Git clone | `git clone https://github.com/ai-yukin/dsh-0-tools.git` | You want to upgrade later with `git pull` |
-> | Release archive | **Releases** on the right of the GitHub repo → download `dsh-0-tools-vX.Y.Z.zip` | One-off install, no Git needed |
-> | Gitee mirror | `git clone https://gitee.com/ai-yukin/dsh-0-tools.git` | GitHub is slow/unstable from mainland China |
+> | Release archive (GitHub) | **Releases** on the right of the GitHub repo → download `dsh-0-tools-vX.Y.Z.zip` | One-off install, no Git needed |
+> | Release archive (Gitee) | **Releases** on the Gitee repo → download `dsh-0-tools-vX.Y.Z.zip` | Direct from China, no Git needed |
+> | Gitee mirror | `git clone https://gitee.com/ai-yukin/dsh-0-tools.git` | GitHub is slow/unstable, but you still want to upgrade |
 >
-> The Release archive is generated automatically by GitHub Actions when a `v*` tag is pushed.
+> The Release archive is generated automatically by GitHub Actions when a `v*` tag is pushed — **one copy on GitHub, one on Gitee, identical content**.
 > It contains a top-level `dsh-0-tools-vX.Y.Z/` directory — **run the install script from inside the extracted directory**.
 
 ## Compatibility

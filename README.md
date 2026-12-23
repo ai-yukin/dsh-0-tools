@@ -86,6 +86,8 @@ cd dsh-0-tools
 > ```bash
 > git clone https://gitee.com/ai-yukin/dsh-0-tools.git
 > ```
+>
+> 不想装 Git 也行，直接从 [Gitee 发行版](https://gitee.com/ai-yukin/dsh-0-tools/releases) 下载 `dsh-0-tools-vX.Y.Z.zip`，国内直连、无需登录。
 
 **判断你拿到的版本是不是最新**：打开目录下的 `package.json`，看 `"version"` 字段。
 当前最新版本见本文开头的「当前版本与兼容范围」。
@@ -157,22 +159,24 @@ cd dsh-0-tools
 
 - **GitHub 主仓库**：`https://github.com/ai-yukin/dsh-0-tools`
 - **Gitee 镜像**：`https://gitee.com/ai-yukin/dsh-0-tools`
+- **Gitee 发行版（免 Git 直下 zip）**：`https://gitee.com/ai-yukin/dsh-0-tools/releases`
 
 说明：
 
 - 本仓库以 **GitHub 为主源仓库**，Gitee 为国内镜像。镜像由 GitHub Actions 自动同步（推送到 `main` 即触发），内容与主仓库保持一致；
 - Gitee 现已统一使用 `main` 作为唯一分支，早期遗留的 `master` 分支已删除，因此首页展示的 README 就是最新版；
-- 国内用户推荐从 Gitee 下载，访问速度更稳定；
+- 国内用户推荐从 Gitee 下载，访问速度更稳定；不想装 Git 的，直接去 [Gitee 发行版页](https://gitee.com/ai-yukin/dsh-0-tools/releases) 下 `dsh-0-tools-vX.Y.Z.zip`；
 - 如需反馈问题或建议，请在 GitHub 主仓库的 Issues 中提交。
 
-> **获取源码的三种方式**（都拿到同一份最新版）：
+> **获取源码的四种方式**（都拿到同一份最新版）：
 > | 方式 | 命令 / 位置 | 适合 |
 > |---|---|---|
 > | Git 克隆 | `git clone https://github.com/ai-yukin/dsh-0-tools.git` | 想要后续能`git pull` 升级 |
-> | Release 压缩包 | GitHub 仓库右侧 **Releases** → 下载 `dsh-0-tools-vX.Y.Z.zip` | 只想一次性安装，不想用 Git |
-> | Gitee 镜像 | `git clone https://gitee.com/ai-yukin/dsh-0-tools.git` | 国内网络访问 GitHub 慢 |
+> | Release 压缩包（GitHub） | GitHub 仓库右侧 **Releases** → 下载 `dsh-0-tools-vX.Y.Z.zip` | 只想一次性安装，不想用 Git |
+> | Release 压缩包（Gitee） | Gitee 仓库 **发行版** → 下载 `dsh-0-tools-vX.Y.Z.zip` | 国内直连、不想装 Git |
+> | Gitee 镜像 | `git clone https://gitee.com/ai-yukin/dsh-0-tools.git` | 国内访问 GitHub 慢，但想跟着升级 |
 >
-> Release 压缩包由 GitHub Actions 在推送 `v*` 标签时自动生成，
+> Release 压缩包由 GitHub Actions 在推送 `v*` 标签时自动生成，**GitHub 与 Gitee 各一份、内容相同**，
 > 内含顶层目录 `dsh-0-tools-vX.Y.Z/`，**解压后在解压出的目录里**运行安装脚本即可。
 
 ## 兼容性
