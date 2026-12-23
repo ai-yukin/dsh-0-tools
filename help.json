@@ -1,6 +1,6 @@
 {
-  "version": "2026-12-21.2",
-  "updatedAt": "2026-12-21",
+  "version": "2026-12-23.1",
+  "updatedAt": "2026-12-23",
   "plugin": {
     "latestVersion": "1.17.1",
     "minDsh": "0.1.5",
@@ -140,7 +140,7 @@
       "models": [
         {
           "id": "spark-x2.6-1.7b",
-          "name": "讯飞星火 X2.6-1.7B（永久免费）",
+          "name": "讯飞星火 X2.6-1.7B（限时免费）",
           "input": [
             "text"
           ],

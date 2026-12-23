@@ -122,16 +122,18 @@
       <br>
       <strong>特别小心，别勾错这几个：</strong>
       <ul>
-        <li><strong>Spark-X2.6-4B</strong> —— 只是<strong>限时免费</strong>，不是永久免费</li>
+        <li><strong>Spark-X2.6-4B</strong> —— 另一尺寸的同系列型号，零号工具没有接入它，勾了也用不上</li>
         <li><strong>Spark-X2.5 / Spark-X2.5-4B / Spark-X2.5-1.7B</strong> —— 已于 2026-12-16 下线，勾了也调不动</li>
       </ul>
       认准名字里的 <strong>「-1.7B」</strong>。勾好后点<strong>「确认授权」</strong>。
+      <br>
+      注意：<strong>Spark-X2.6-1.7B 本身也是官方标注的「限时免费」（0 元/百万 tokens）</strong>，不是永久免费。到期后需在模型广场重新开通，或先切到智谱、硅基流动。
       <br><br>
       <strong>为什么老用户是「授权」而不是「开通服务」？</strong>
       因为你的 Key 早就开通过服务了，它只是<strong>没有这个新模型的调用权限</strong>。
       「开通服务」是给<strong>刚创建的新 Key</strong>用的第一步，老 Key 不需要重走那一步。
     </div>
-    <img src="images/xinghuo-upgrade/03-授权管理勾选.png" alt="「授权管理」弹窗：只勾 Spark-X2.6-1.7B（不是限时免费的 X2.6-4B），点确认授权" class="step-img">
+    <img src="images/xinghuo-upgrade/03-授权管理勾选.png" alt="「授权管理」弹窗：只勾 Spark-X2.6-1.7B（不是 X2.6-4B），点确认授权" class="step-img">
   </div>
 
   <div class="step">
@@ -173,7 +175,7 @@
     <strong>常见问题：</strong>
     <ol>
       <li><strong>左侧边栏找不到「API Key 管理」</strong> —— 在<strong>「模型服务」</strong>下面，不是「模型广场」里面。平台改版后入口换了位置。</li>
-      <li><strong>授权时勾了 X2.6-4B，或勾了已下线的 X2.5</strong> —— 前者只是限时免费，后者 12-16 已下线。取消勾选，改勾 <code>Spark-X2.6-1.7B</code>。</li>
+      <li><strong>授权时勾了 X2.6-4B，或勾了已下线的 X2.5</strong> —— X2.6-4B 插件不接，X2.5 已于 12-16 下线。取消勾选，改勾 <code>Spark-X2.6-1.7B</code>。</li>
       <li><strong>报 401 / 「apikey not found」</strong> —— 多半是把 Model ID 或接口地址当 Key 填了，或复制时带了引号/空格。只填 <code>ak-</code> 开头那一段。</li>
       <li><strong>报「model not found」</strong> —— 授权的不是 Spark-X2.6-1.7B，回第 3 步重新勾一次。</li>
       <li><strong>提示额度不足 / model not found</strong> —— 免费模型也可能被厂商下线（X2.5 就是这样）。到模型广场确认当前免费档，或先切到智谱、硅基流动。</li>
