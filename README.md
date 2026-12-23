@@ -2,6 +2,16 @@
 
 [简体中文](./README.md) · [English](./README.en.md)
 
+## 三行快速开始
+
+```bash
+git clone https://github.com/ai-yukin/dsh-0-tools.git && cd dsh-0-tools
+# Windows 双击 install.bat ｜ macOS / Linux：chmod +x install.sh && ./install.sh
+# 打开 DSH → 侧边栏「零号工具」→ 填任一免费模型 Key → 发一句话看到回复
+```
+
+> 详细图文步骤见下文「[安装与使用](#安装与使用图文步骤)」。
+
 ## 零号工具是什么
 
 零号工具是面向编程零基础的用户、初次使用 DeepSeek Harness（以下简称 DSH）场景而设计的工具，具有「零门槛、零费用、零失控、零困惑、零中断、零遗忘」的特性，希望帮助零基础用户获得更好的使用体验。

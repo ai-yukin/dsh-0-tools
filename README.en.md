@@ -2,6 +2,16 @@
 
 [简体中文](./README.md) · [English](./README.en.md)
 
+## Three-Line Quick Start
+
+```bash
+git clone https://github.com/ai-yukin/dsh-0-tools.git && cd dsh-0-tools
+# Windows: double-click install.bat | macOS / Linux: chmod +x install.sh && ./install.sh
+# Open DSH → "No.0 Tools" in the sidebar → paste any free-model key → send a message
+```
+
+> Full illustrated steps: [Installation & Usage](#installation--usage-illustrated-steps).
+
 ## What is dsh-0-tools
 
 dsh-0-tools is designed for users with zero programming experience who are using DeepSeek Harness (hereinafter referred to as DSH) for the first time. It features "Zero Barrier, Zero Cost, Zero Loss of Control, Zero Confusion, Zero Interruption, Zero Forgetting", aiming to help beginners get a better user experience.
