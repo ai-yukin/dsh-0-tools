@@ -2,6 +2,21 @@
 
 [简体中文](./README.md) · [English](./README.en.md)
 
+## Quick Start (30 seconds)
+
+For people with zero programming background: one script installs DSH plus free models, without burning paid quota.
+
+```bash
+git clone https://github.com/ai-yukin/dsh-0-tools.git
+cd dsh-0-tools
+install.bat                          # Windows: double-click
+# macOS / Linux: chmod +x install.sh && ./install.sh
+```
+
+The installer puts a "DeepSeek Harness" shortcut on your desktop. Open it, configure one free model in "① Zero Cost · Free Model Manager Center" (GLM-4.7-Flash from Zhipu AI works right after signup), and start chatting.
+
+> Prerequisite: **Node.js ≥ 24.9** (required by DSH 0.2.2+; DSH 0.4+ is not supported yet). Full illustrated steps: see "Installation & Usage" below.
+
 ## What is dsh-0-tools
 
 dsh-0-tools is designed for users with zero programming experience who are using DeepSeek Harness (hereinafter referred to as DSH) for the first time. It features "Zero Barrier, Zero Cost, Zero Loss of Control, Zero Confusion, Zero Interruption, Zero Forgetting", aiming to help beginners get a better user experience.
@@ -15,7 +30,7 @@ dsh-0-tools is designed for users with zero programming experience who are using
 **Zero Barrier · Zero Cost · Zero Loss of Control · Zero Confusion · Zero Interruption · Zero Forgetting**
 
 1. **[Zero Barrier]** One-click installation of DSH and this tool, with automatic desktop shortcut creation, on Windows / macOS / Linux;
-2. **[Zero Cost]** One-click access to multiple permanently free large models accessible in China (Zhipu AI / SiliconFlow / iFlytek Spark / OpenRouter / ...), with automatic health monitoring and intelligent timeout prompts after configuration;
+2. **[Zero Cost]** One-click access to multiple free large models usable from China (Zhipu AI / SiliconFlow / iFlytek Spark / OpenRouter / ...; iFlytek Spark is free for a limited time), with automatic health monitoring and intelligent timeout prompts after configuration;
 3. **[Zero Loss of Control]** If you choose to call the DeepSeek official model API, the DSH interface will display real-time reminders of whether it's peak hours (full price) or off-peak hours (half price);
 4. **[Zero Confusion]** The beginner help center aggregates DSH official documentation and community-selected resources for quick onboarding;
 5. **[Zero Interruption]** What beginners actually hit is not "the model is slow" — it is **suddenly getting no answer at all**: quota spent, key rejected, timeout, rate limited. dsh-0-tools switches to the best available model in that situation and **tells you which one you were on, why it stopped working, and what you are on now**. The conversation keeps going, with no blank screen and no raw error dumped on the user;
@@ -37,13 +52,13 @@ dsh-0-tools is designed for users with zero programming experience who are using
 
 ## Free Model List
 
-dsh-0-tools currently integrates 4 permanently free large models. We recommend configuring all of them — when one model is busy or reporting errors, you'll have more faster and more stable free models to choose from, achieving "the more models, the more switching options":
+dsh-0-tools currently integrates 4 free large models (iFlytek Spark is officially marked as free for a limited time; the rest are free long-term). We recommend configuring all of them — when one model is busy or reporting errors, you'll have more faster and more stable free models to choose from, achieving "the more models, the more switching options":
 
 | Model | Provider | Features |
 |-------|----------|----------|
 | GLM-4.7-Flash + GLM-4.6V-Flash | Zhipu AI | Text + image understanding, permanently free |
 | Qwen3-8B, Qwen2.5-7B, GLM-4-9B, DeepSeek-R1 distills | SiliconFlow | Permanently free, direct access in China, 128K context, supports tool calling |
-| Spark-X2.6-1.7B | iFlytek Spark | Permanently free, 1M context, direct access in China (X2.5 was retired on 2026-12-16) |
+| Spark-X2.6-1.7B | iFlytek Spark | Free for a limited time (officially marked; 0 CNY per million tokens), 1M context, direct access in China (X2.5 was retired on 2026-12-16) |
 | OpenRouter Free Pool (`openrouter/free`) | OpenRouter | Official free router that only picks free models; bypasses a model automatically when it is delisted |
 
 > Each model provides a dedicated illustrated tutorial page. Click "Guide Tutorial" in "① Zero Cost · Free Model Manager Center" to view step-by-step registration instructions.
