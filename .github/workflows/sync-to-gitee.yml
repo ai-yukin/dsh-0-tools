@@ -240,7 +240,10 @@ jobs:
           fi
 
           echo "上传 $ASSET ……"
-          UP=$(curl -s -X POST "$API/releases/$REL_ID/attach_files" -H "$AUTH" -F "file=@_stage/$ASSET")
+          # 跨境上传约 10MB，实测 5-15 分钟，给足超时并允许重试；断流重试比整跑便宜
+          UP=$(curl -sS -X POST "$API/releases/$REL_ID/attach_files" -H "$AUTH" \
+            --retry 3 --retry-delay 15 --max-time 1800 \
+            -F "file=@_stage/$ASSET")
           echo "$UP" | node -e '
             let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{
               try{const j=JSON.parse(s); if(j && j.name)process.exit(0);}catch(e){}
