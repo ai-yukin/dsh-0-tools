@@ -7,6 +7,16 @@ Installers and release notes for each version: [Releases](https://github.com/ai-
 
 ---
 
+## What's New in v1.17.2
+
+**Wording fix: free-tier claims follow each vendor's own wording, and the README opens with a quick start.**
+
+- iFlytek **Spark-X2.6-1.7B is officially "free for a limited time"** (0 CNY per million tokens), not permanently free. Corrected in the README, the model label in `lib/client.js`, `help.json`, `xinghuo.html` and `xinghuo-upgrade.html`;
+- Fixed a wrong conclusion in `xinghuo-upgrade.html`, which implied 1.7B was permanent while 4B was temporary. Both are temporary; the plugin wires 1.7B because of the model itself, not its pricing;
+- SiliconFlow's "15+ models under 9B, permanently free" narrowed to the **five models the vendor marks as permanently free** (Qwen3-8B, Qwen2.5-7B-Instruct, Qwen3.5-4B, GLM-4-9B-0414, DeepSeek-R1-0528-Qwen3-8B). 1.17.0 had already trimmed the catalog; the UI copy now follows;
+- README (zh/en) now opens with a "Quick Start (30 seconds)": clone, install, configure one free model, start chatting;
+- `help.json` bumped to `2026-12-23.2`; the `package.json` description no longer says "permanently free".
+
 ## What's New in v1.17.1
 
 **Documentation patch: tutorial screenshots now match X2.6. Functionally identical to 1.17.0.**

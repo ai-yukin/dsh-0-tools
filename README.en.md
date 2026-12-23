@@ -41,7 +41,7 @@ dsh-0-tools is designed for users with zero programming experience who are using
 
 ## Current Version & Compatibility
 
-- Current version: **v1.17.1**
+- Current version: **v1.17.2**
 - Compatible DSH version: **`0.1.5` through `0.3.x`** (verified with `0.1.7-rc.2` and `0.2.0-rc.2`; `0.3.0-rc.4` passed an interface-level static audit)
   - DSH `0.1.x`, `0.2.x` and `0.3.x` work with **the same plugin release** — no version switching needed.
   - On `0.3`: its breaking changes are confined to `agent-loop`, declarative `agents` config and session projection, none of which this plugin uses. `0.3.0-rc.4` still ships the `__ModuleLoader__` loading protocol, the `sidebar.footer.action` and `settings.section` slots, and all `settings.*` / `credentials.*` RPCs. **A full runtime regression on 0.3 has not been run yet** — please open an issue if you hit one.

@@ -41,7 +41,7 @@ install.bat                          # Windows：双击运行
 
 ## 当前版本与兼容范围
 
-- 当前版本：**v1.17.1**
+- 当前版本：**v1.17.2**
 - 兼容 DSH 版本：**`0.1.5` ~ `0.3.x`**（实测适配 `0.1.7-rc.2` 与 `0.2.0-rc.2`；`0.3.0-rc.4` 已完成接口级静态核对）
   - DSH `0.1.x`、`0.2.x`、`0.3.x` 用**同一个插件包**，无需切换版本。
   - 关于 `0.3`：其破坏性变更集中在 `agent-loop` / `agents` 配置 / 会话投影，本插件未使用这些 API；已核对 `0.3.0-rc.4` 仍保留 `__ModuleLoader__` 加载协议、`sidebar.footer.action` 与 `settings.section` 两个插槽、`settings.*` / `credentials.*` 全部 RPC。**尚未在 0.3 实机上跑完整回归**，遇到问题请提 Issue。
