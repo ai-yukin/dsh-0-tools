@@ -1,13 +1,23 @@
 name: Sync to Gitee
 
-# 触发条件：push 到 main 分支，或手动触发
+# 触发条件：
+#   - push 到 main 分支：同步代码与 tag
+#   - push v* tag：只建 Gitee Release（代码已由 main 推送同步过）
+#   - 手动触发：输入 tag 可补建历史版本的 Release
 on:
   push:
     branches: [main]
+    tags: ['v*']
   workflow_dispatch:
+    inputs:
+      tag:
+        description: '补建 Gitee Release 的标签，如 v1.17.0（留空则只同步代码）'
+        required: false
 
 jobs:
   sync:
+    # tag 事件只走下面的 gitee-release，避免重复 force push main
+    if: github.ref_type != 'tag'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -83,3 +93,160 @@ jobs:
           echo "  ✅ Gitee 同步全部完成！"
           echo "  仓库地址: https://gitee.com/ai-yukin/dsh-0-tools"
           echo "========================================"
+
+  # ────────────────────────────────────────────────────────────────
+  # Gitee 发布页：给 Gitee 补上「带 zip 附件的 Release」
+  #
+  # 为什么需要这一段：git push 只同步代码和 tag，Gitee 的 Release 对象
+  # 不会随之产生。结果是 Gitee 的「发行版」页长期停在旧版本
+  # （v1.17.0 / v1.17.1 / v1.17.2 都曾在 tag 已同步的情况下缺失）。
+  #
+  # 触发时机：推送 v* tag（与 GitHub Release 同时），或手动指定 tag 补建。
+  # 幂等：同 tag 的 Release 和同名附件已存在时跳过，可重复运行。
+  # 打包白名单与 release.yml 保持一致，改动时两处同步。
+  # ────────────────────────────────────────────────────────────────
+  gitee-release:
+    if: github.ref_type == 'tag' || (github.event_name == 'workflow_dispatch' && github.event.inputs.tag != '')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.tag || github.ref }}
+
+      - name: 解析标签与版本
+        id: v
+        run: |
+          set -euo pipefail
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            TAG="${{ github.event.inputs.tag }}"
+          else
+            TAG="${GITHUB_REF#refs/tags/}"
+          fi
+          if [ -z "$TAG" ]; then
+            echo "::error::没有可用的标签"
+            exit 1
+          fi
+          VER="${TAG#v}"
+          PKG=$(node -p "require('./package.json').version")
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "ver=$VER" >> "$GITHUB_OUTPUT"
+          echo "标签 $TAG，package.json 版本 $PKG"
+          if [ "$VER" != "$PKG" ]; then
+            echo "::error::标签 $TAG 与 package.json 版本 $PKG 不一致，拒绝发布"
+            exit 1
+          fi
+
+      - name: 确保 Gitee 上存在该 tag
+        env:
+          GITEE_TOKEN: ${{ secrets.GITEE_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [ -z "$GITEE_TOKEN" ]; then
+            echo "::error::GITEE_TOKEN 未配置"
+            exit 1
+          fi
+          TAG="${{ steps.v.outputs.tag }}"
+          git config --global user.name "ai-yukin"
+          git config --global user.email "ai-yukin@users.noreply.github.com"
+          git remote add gitee "https://ai-yukin:${GITEE_TOKEN}@gitee.com/ai-yukin/dsh-0-tools.git"
+          # 直接 force 推送该 tag：同 commit 重推是空操作，避免依赖 refs 查询接口
+          git push gitee "refs/tags/$TAG:refs/tags/$TAG" --force
+          echo "Gitee tag $TAG 就绪"
+
+      - name: 打包 zip
+        id: package
+        run: |
+          set -euo pipefail
+          VER="${{ steps.v.outputs.ver }}"
+          NAME="dsh-0-tools-v$VER"
+          rm -rf _stage
+          mkdir -p "_stage/$NAME"
+          # 与 release.yml 同一白名单：只打用户安装运行真正需要的文件。
+          for item in lib guide screenshots images cordis.patch.yml package.json help.json \
+                     install.bat install.sh README.md README.en.md LICENSE CHANGELOG.md CHANGELOG.en.md; do
+            if [ -e "$item" ]; then
+              cp -r "$item" "_stage/$NAME/"
+            else
+              echo "::warning::缺少 $item，跳过"
+            fi
+          done
+          for must in lib/index.js lib/client.js cordis.patch.yml package.json install.bat install.sh; do
+            if [ ! -e "_stage/$NAME/$must" ]; then
+              echo "::error::核心文件缺失：$must，拒绝打包"
+              exit 1
+            fi
+          done
+          command -v zip >/dev/null 2>&1 || { sudo apt-get update && sudo apt-get install -y zip; }
+          ( cd _stage && zip -r9 "$NAME.zip" "$NAME" -x '*/.*' >/dev/null )
+          echo "asset=$NAME.zip" >> "$GITHUB_OUTPUT"
+          ls -l "_stage/$NAME.zip"
+
+      - name: 建（或复用）Gitee Release 并上传附件
+        env:
+          GITEE_TOKEN: ${{ secrets.GITEE_TOKEN }}
+        run: |
+          set -euo pipefail
+          API="https://gitee.com/api/v5/repos/ai-yukin/dsh-0-tools"
+          TAG="${{ steps.v.outputs.tag }}"
+          VER="${{ steps.v.outputs.ver }}"
+          ASSET="${{ steps.package.outputs.asset }}"
+          AUTH="Authorization: token $GITEE_TOKEN"
+
+          REL_ID=$(curl -s "$API/releases?per_page=100" -H "$AUTH" | node -e '
+            let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{
+              let j=[];try{j=JSON.parse(s)}catch(e){process.exit(0)};
+              if(!Array.isArray(j))process.exit(0);
+              const r=j.find(x=>x.tag_name===process.argv[1]);
+              if(r)process.stdout.write(String(r.id));
+            });' "$TAG")
+
+          if [ -z "$REL_ID" ]; then
+            echo "同 tag 的 Release 不存在，新建……"
+            BODY=$(printf '## dsh-0-tools v%s\n\n安装方式：下载 `%s` 解压，**在解压后的目录里**运行 `install.bat`（Windows）或 `./install.sh`（macOS / Linux）。\n\n> 安装脚本只把「脚本自己所在的目录」装进 DSH，不会联网下载任何东西，所以必须解压完整目录，不能只单独下载 `install.bat`。\n\n确认版本是否最新：解压后打开 `package.json` 看 `"version"` 字段。\n\nGitHub 主站：https://github.com/ai-yukin/dsh-0-tools/releases/tag/%s\n' "$VER" "$ASSET" "$TAG")
+            PAYLOAD=$(node -e '
+              process.stdout.write(JSON.stringify({
+                tag_name: process.argv[1],
+                name: "dsh-0-tools v" + process.argv[2],
+                body: process.argv[3],
+                target_commitish: "main",
+                prerelease: false
+              }));' "$TAG" "$VER" "$BODY")
+            RESP=$(curl -s -X POST "$API/releases" -H "$AUTH" -H "Content-Type: application/json" --data "$PAYLOAD")
+            REL_ID=$(echo "$RESP" | node -e '
+              let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{
+                try{const j=JSON.parse(s); if(j && j.id)process.stdout.write(String(j.id));}catch(e){}
+              });')
+            if [ -z "$REL_ID" ]; then
+              echo "::error::创建 Release 失败：$RESP"
+              exit 1
+            fi
+            echo "已创建 Release，id=$REL_ID"
+          else
+            echo "复用已有 Release，id=$REL_ID"
+          fi
+
+          HAS=$(curl -s "$API/releases/$REL_ID" -H "$AUTH" | node -e '
+            let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{
+              try{const j=JSON.parse(s);
+                if((j.assets||[]).some(a=>a.name===process.argv[1]))process.stdout.write("yes");
+              }catch(e){}
+            });' "$ASSET")
+          if [ "$HAS" = "yes" ]; then
+            echo "附件 $ASSET 已存在，跳过上传"
+            echo "https://gitee.com/ai-yukin/dsh-0-tools/releases/tag/$TAG"
+            exit 0
+          fi
+
+          echo "上传 $ASSET ……"
+          UP=$(curl -s -X POST "$API/releases/$REL_ID/attach_files" -H "$AUTH" -F "file=@_stage/$ASSET")
+          echo "$UP" | node -e '
+            let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{
+              try{const j=JSON.parse(s); if(j && j.name)process.exit(0);}catch(e){}
+              console.error(s);
+              process.exit(1);
+            });' || { echo "::error::附件上传失败"; exit 1; }
+
+          echo "✅ Gitee Release v$VER 完成"
+          echo "https://gitee.com/ai-yukin/dsh-0-tools/releases/tag/$TAG"

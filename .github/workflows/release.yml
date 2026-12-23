@@ -108,7 +108,6 @@ jobs:
 
             确认版本是否是最新的：解压后打开 `package.json`，看 `"version"` 字段。
 
-      # 说明：Gitee 侧不挂 Release 包。
-      # Gitee 的 Release 接口与 GitHub 不兼容，且 Gitee 仓库默认分支已统一为 main，
-      # 用户从 Gitee 走 git clone 即可拿到与 GitHub 完全一致的代码（由
-      # sync-to-gitee.yml 保证）。Release 分发只以 GitHub 为唯一真源，避免两处版本漂移。
+      # 说明：Gitee 侧的 Release（含同名 zip 附件）由 sync-to-gitee.yml 的
+      # gitee-release 任务同步创建，两处使用同一份打包白名单。
+      # GitHub 仍是唯一真源：Gitee 的 Release 由这里的 tag 触发、内容一致，不单独维护。
