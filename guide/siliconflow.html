@@ -18,6 +18,8 @@
   .step-desc { font-size: 14px; color: #555; margin-bottom: 12px; padding-left: 38px; }
   .step-img { width: 100%; border-radius: 8px; border: 1px solid #eee; margin-top: 8px; }
   .tip { background: #fff8e1; border-left: 3px solid #f5a623; padding: 12px 16px; border-radius: 0 8px 8px 0; font-size: 13px; color: #7a5c00; margin-bottom: 16px; }
+  .warn { background: #fef2f2; border-left: 3px solid #dc2626; padding: 12px 16px; border-radius: 0 8px 8px 0; font-size: 13px; color: #7f1d1d; margin-bottom: 16px; }
+  .warn b { color: #b91c1c; }
   .final-section { background: #fff; border-radius: 12px; padding: 24px; margin-top: 24px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); text-align: center; }
   .final-section h3 { font-size: 18px; font-weight: 600; color: #111; margin-bottom: 12px; }
   .final-section p { font-size: 14px; color: #666; margin-bottom: 16px; }
@@ -36,6 +38,10 @@
     <span class="badge">零号工具 · 免费模型配置引导</span>
     <h1>硅基流动 API Key 配置</h1>
     <p>Qwen3-8B、GLM-4-9B、DeepSeek-R1 蒸馏版等多款小模型永久免费，国内直连</p>
+  </div>
+
+  <div class="warn">
+    ⚠️ <b>2026-12-10 平台安全公告</b>：硅基流动发生针对 API Key 的攻击事件，已完成密钥体系升级。持有 <b>2026-12-09 20:00 之前创建</b>的旧版 Key 的用户，请尽快在控制台新建一把替换、并在业务中切换后删除旧 Key；<b>未轮换的旧 Key 将于 2027-01-01 统一失效</b>。新版 Key 支持「归属人 + 到期时间」，建议有效期设长或留空，避免模型用着用着突然连不上。
   </div>
 
   <div class="step">
@@ -58,7 +64,7 @@
 
   <div class="step">
     <div class="step-title"><span class="step-num">4</span>确认免费模型（可选）</div>
-    <div class="step-desc">在模型广场搜索 "Qwen3-8B"，点击查看详情，可以看到价格为 ¥0.000000/K Tokens（完全免费）。硅基流动官方承诺 9B 以下模型永久免费调用。</div>
+    <div class="step-desc">在模型广场搜索 "Qwen3-8B"，点击查看详情，可以看到价格为 ¥0.000000/K Tokens（完全免费）。官方标注永久免费的是 Qwen3-8B、Qwen2.5-7B、Qwen3.5-4B、GLM-4-9B、DeepSeek-R1-0528 蒸馏版这 5 款，其余模型价格以详情页为准。</div>
     <img src="images/siliconflow/04-Qwen3-8B价格确认-免费.png" alt="Qwen3-8B免费价格确认" class="step-img">
   </div>
 
@@ -70,12 +76,12 @@
 
   <div class="step">
     <div class="step-title"><span class="step-num">6</span>新建并复制 API 密钥</div>
-    <div class="step-desc">点击左上角紫色「新建 API 密钥」按钮，描述随意填写（如"零号工具"），点击「新建密钥」。创建成功后，点击密钥即可复制完整 API Key（sk- 开头）。复制后请妥善保管，不要泄露给他人。</div>
+    <div class="step-desc">点击左上角「新建 API 密钥」，描述填「零号工具」方便以后辨认。<b>自 2026-11-28 起，完整 Key 只在创建成功的那一刻显示一次</b>，请当场复制保存；关闭弹窗后平台不再回显明文，列表里只能看到末尾几位。若不慎丢失，只能新建一把，确认新 Key 可用后再删掉旧的。新版 Key 还可以设置到期时间，建议设长一些或留空。</div>
     <img src="images/siliconflow/06-API密钥创建成功.png" alt="API密钥创建成功" class="step-img">
   </div>
 
   <div class="tip">
-    💡 硅基流动提供多款永久免费模型（Qwen3-8B、Qwen3.5-4B、GLM-4-9B、DeepSeek-R1-0528 蒸馏版等），国内直连速度快，OpenAI 兼容接口，默认接入 Qwen/Qwen3-8B（128K 上下文，支持工具调用）。新用户注册即送 ¥14 余额，可用于付费模型。
+    💡 硅基流动提供多款永久免费模型（Qwen3-8B、Qwen3.5-4B、GLM-4-9B、DeepSeek-R1-0528 蒸馏版等），国内直连速度快，OpenAI 兼容接口，默认接入 Qwen/Qwen3-8B（128K 上下文，支持工具调用）。新用户注册通常有赠送额度，具体以官网活动页为准，可用于付费模型。
   </div>
 
   <div class="final-section">
