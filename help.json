@@ -1,13 +1,13 @@
 {
-  "version": "2026-12-23.2",
-  "updatedAt": "2026-12-23",
+  "version": "2026-12-24.1",
+  "updatedAt": "2026-12-24",
   "plugin": {
-    "latestVersion": "1.17.2",
+    "latestVersion": "1.17.3",
     "minDsh": "0.1.5",
     "maxDsh": "0.3.99",
     "releaseUrl": "https://github.com/ai-yukin/dsh-0-tools/releases/latest",
-    "badgeText": "⬆ v1.17.2 讯飞 X2.6 是「限时免费」，不是永久免费（口径已修正）",
-    "notes": "1.17.2 为口径修正：讯飞 Spark-X2.6-1.7B 按官方卡片改为「限时免费」（0 元/百万 tokens），README、教程页、模型显示名同步；硅基流动收敛为 5 款；README 顶部新增 30 秒上手。"
+    "badgeText": "⬆ v1.17.3 换 Key 不再被误判成「已配置」，可直接粘贴覆盖",
+    "notes": "1.17.3 修复换 Key 识别：硅基新版长 Key 不再被误判成智谱、不再提示「已配置过」；已接入的模型再次粘贴 Key 会直接替换凭据（不动模型配置与默认模型）。硅基旧版 Key 2027-01-01 统一失效，请尽快在控制台新建并替换。"
   },
   "official": [
     {

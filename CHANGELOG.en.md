@@ -7,6 +7,17 @@ Installers and release notes for each version: [Releases](https://github.com/ai-
 
 ---
 
+## What's New in v1.17.3
+
+**Key rotation fix: longer SiliconFlow keys are no longer misidentified, and existing providers can take a new key directly.**
+
+- Fixed an identification bug that blocked key rotation: after SiliconFlow's December 2026 key-system upgrade, keys got longer and the old rule (`sk-` plus 40-65 chars) no longer matched, so the key fell through to the Zhipu fallback regex and the UI wrongly said `already configured`. Detection now keys off the prefix only (`sk-`, excluding `sk-or-v1-`), with no length limit;
+- When the provider is already configured, pasting a key now **overwrites that provider's credential** instead of being rejected — only credentials are written, model config and default model stay untouched, so no uninstall is needed;
+- `guide/siliconflow.html` now covers the official 2026-12-10 notice: legacy keys stop working on 2027-01-01, the plaintext is shown only once at creation, and expiry should be left empty or set far out; also removed the earlier "everything under 9B is free forever" overstatement;
+- The plugin never stores or uploads keys — a pasted key is written to your local DSH credentials only. No endpoint or model-list changes in this release.
+
+---
+
 ## What's New in v1.17.2
 
 **Wording fix: free-tier claims follow each vendor's own wording, and the README opens with a quick start.**
