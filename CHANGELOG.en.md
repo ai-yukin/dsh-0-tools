@@ -7,6 +7,18 @@ Installers and release notes for each version: [Releases](https://github.com/ai-
 
 ---
 
+## What's New in v1.17.4
+
+**Key detection no longer guesses: `pk-` SiliconFlow keys are supported, unknown formats ask you to pick a provider, and overwriting a key requires confirmation.**
+
+- Fixed a gap in v1.17.3: SiliconFlow's new key system issues `pk-` prefixed keys (e.g. `pk-mkq...`), but only `sk-` was recognized, so a `pk-` key fell through to the Zhipu fallback regex and **overwrote the Zhipu key with a SiliconFlow key** (a real incident); `pk-` is now recognized;
+- Zhipu detection is now strict: 32 hex chars + `.` + at least 8 key chars. The old "any 20+ alphanumeric string is Zhipu" fallback is gone — that fallback caused the overwrite;
+- Unrecognized formats no longer get guessed silently: a dialog asks which provider it belongs to (SiliconFlow / Zhipu / iFlytek / OpenRouter), and cancelling writes nothing;
+- Replacing an already configured key now asks for confirmation and names the provider;
+- The replaced key is kept as `prev_*` in the local backup, recoverable via "Export".
+
+---
+
 ## What's New in v1.17.3
 
 **Key rotation fix: longer SiliconFlow keys are no longer misidentified, and existing providers can take a new key directly.**

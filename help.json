@@ -1,13 +1,13 @@
 {
-  "version": "2026-12-24.1",
+  "version": "2026-12-24.2",
   "updatedAt": "2026-12-24",
   "plugin": {
-    "latestVersion": "1.17.3",
+    "latestVersion": "1.17.4",
     "minDsh": "0.1.5",
     "maxDsh": "0.3.99",
     "releaseUrl": "https://github.com/ai-yukin/dsh-0-tools/releases/latest",
-    "badgeText": "⬆ v1.17.3 换 Key 不再被误判成「已配置」，可直接粘贴覆盖",
-    "notes": "1.17.3 修复换 Key 识别：硅基新版长 Key 不再被误判成智谱、不再提示「已配置过」；已接入的模型再次粘贴 Key 会直接替换凭据（不动模型配置与默认模型）。硅基旧版 Key 2027-01-01 统一失效，请尽快在控制台新建并替换。"
+    "badgeText": "⬆ v1.17.4 支持硅基 pk- 新Key；认错平台不再覆盖别人的Key",
+    "notes": "1.17.4 修 1.17.3 漏掉的 pk- 前缀：硅基新版 Key 是 pk- 开头，之前会被误判成智谱并覆盖智谱 Key。现已支持 pk-，智谱识别收紧为 32 位十六进制.密钥；认不出的格式弹框选平台，覆盖前二次确认，旧 Key 留 prev_* 备份。"
   },
   "official": [
     {
