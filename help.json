@@ -1,13 +1,13 @@
 {
-  "version": "2026-12-24.2",
-  "updatedAt": "2026-12-24",
+  "version": "2026-12-25.1",
+  "updatedAt": "2026-12-25",
   "plugin": {
     "latestVersion": "1.17.4",
     "minDsh": "0.1.5",
     "maxDsh": "0.3.99",
     "releaseUrl": "https://github.com/ai-yukin/dsh-0-tools/releases/latest",
-    "badgeText": "⬆ v1.17.4 支持硅基 pk- 新Key；认错平台不再覆盖别人的Key",
-    "notes": "1.17.4 修 1.17.3 漏掉的 pk- 前缀：硅基新版 Key 是 pk- 开头，之前会被误判成智谱并覆盖智谱 Key。现已支持 pk-，智谱识别收紧为 32 位十六进制.密钥；认不出的格式弹框选平台，覆盖前二次确认，旧 Key 留 prev_* 备份。"
+    "badgeText": "⚠ v1.17.3及更早：粘硅基pk-新Key会把你的智谱Key覆盖掉，请先升级到v1.17.4",
+    "notes": "如果你还在用1.17.3及更早版本：硅基流动2026-12新版Key是pk-开头，旧版认不出来，会当成智谱Key写进去，把已经配好的智谱Key覆盖掉，你原来的智谱Key不会自动备份。请升级到v1.17.4再粘Key。1.17.4已修：支持pk-前缀，智谱识别收紧为32位十六进制.密钥，认不出的格式弹框让你选平台，覆盖前二次确认，旧Key留prev_*备份。"
   },
   "official": [
     {
